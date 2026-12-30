@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#4CB8FF" />
+  <title>Birdy Discovery • by Alpha 3ndi Blasti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/birdy.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <section id="auth" class="auth-shell">
+    <div class="auth-art"><img src="assets/logo-birdy-main.png" alt="Birdy Discovery logo"></div>
+    <div class="auth-card">
+      <div class="language-row" aria-label="Language">
+        <button class="lang-btn active" data-lang="en">EN</button><button class="lang-btn" data-lang="fr">FR</button><button class="lang-btn" data-lang="ar">AR</button>
+      </div>
+      <p class="eyebrow" data-i18n="welcomeEyebrow"></p>
+      <h1 data-i18n="welcomeTitle"></h1>
+      <p class="muted" data-i18n="welcomeText"></p>
+      <form id="auth-form">
+        <label><span data-i18n="yourName"></span><input id="name-input" maxlength="24" autocomplete="nickname" required></label>
+        <div><span class="field-label" data-i18n="chooseAvatar"></span><div id="avatar-picker" class="avatar-picker"></div></div>
+        <div><span class="field-label" data-i18n="chooseColor"></span><div id="color-picker" class="color-picker"></div></div>
+        <button class="button primary full" type="submit" data-i18n="createAccount"></button>
+      </form>
+      <button id="guest-btn" class="button secondary full" data-i18n="guest"></button>
+      <p class="tiny muted" data-i18n="privacy"></p>
+    </div>
+  </section>
+
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <button class="brand" data-view="dashboard"><img src="assets/logo-birdy-wave.png" alt="Birdy"><span><b>Birdy</b><small>Birdy Discovery • by Alpha 3ndi Blasti</small></span></button>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <button data-view="dashboard" data-i18n="navHome"></button><button data-view="pokedex" data-i18n="navDiscover"></button><button data-view="quiz" data-i18n="navQuiz"></button><button data-view="initiatives" data-i18n="navActions"></button><button data-view="chat" data-i18n="navChat"></button>
+      </nav>
+      <div class="top-actions"><button id="header-lang" class="language-pill">EN</button><button class="profile-pill" data-view="profile"><span id="header-avatar"></span><span id="header-name"></span><b id="header-xp"></b></button></div>
+    </header>
+
+    <main id="main">
+      <section id="view-dashboard" class="view">
+        <div class="hero-card"><div><p class="eyebrow light" data-i18n="dashboardEyebrow"></p><h1><span data-i18n="hello"></span> <span id="welcome-name"></span>! <span>🐦</span></h1><p data-i18n="dashboardIntro"></p><div class="hero-stats"><span><b id="dash-xp">0</b> XP</span><span><b id="dash-level">1</b> <span data-i18n="level"></span></span><span><b id="dash-birds">0</b> <span data-i18n="birds"></span></span></div></div><img src="assets/logo-birdy-wave.png" alt="" class="hero-bird"></div>
+        <div class="section-heading"><div><p class="eyebrow" data-i18n="yourAdventure"></p><h2 data-i18n="chooseMission"></h2></div></div>
+        <div class="mission-grid"><button class="mission-card blue" data-view="pokedex"><span class="mission-icon">🔎</span><h3 data-i18n="missionDiscover"></h3><p data-i18n="missionDiscoverText"></p><b data-i18n="openPokedex"></b></button><button class="mission-card purple" data-view="quiz"><span class="mission-icon">🧠</span><h3 data-i18n="missionQuiz"></h3><p data-i18n="missionQuizText"></p><b data-i18n="playQuiz"></b></button><button class="mission-card green" data-view="initiatives"><span class="mission-icon">🌱</span><h3 data-i18n="missionAction"></h3><p data-i18n="missionActionText"></p><b data-i18n="logAction"></b></button><button class="mission-card yellow" data-view="minigame"><span class="mission-icon">🐦</span><h3 data-i18n="missionGame"></h3><p data-i18n="missionGameText"></p><b data-i18n="playGame"></b></button></div>
+        <div class="two-col"><article class="soft-card"><div class="card-title"><h2 data-i18n="progress"></h2><span id="progress-percent">0%</span></div><div class="progress"><span id="progress-bar"></span></div><div class="progress-labels"><span data-i18n="nextLevel"></span><b id="next-level-xp">100 XP</b></div></article><article class="soft-card"><div class="card-title"><h2 data-i18n="badges"></h2><button class="text-button" data-view="profile" data-i18n="seeAll"></button></div><div id="badge-preview" class="badge-row"></div></article></div>
+      </section>
+
+      <section id="view-pokedex" class="view hidden"><div class="page-head"><div><p class="eyebrow" data-i18n="discovery"></p><h1 data-i18n="pokedexTitle"></h1><p class="muted" data-i18n="pokedexIntro"></p></div><img src="assets/logo-birdy-wave.png" alt="" class="page-logo"></div><article class="recognizer"><div><h2 data-i18n="identifyTitle"></h2><p data-i18n="identifyText"></p></div><label class="button primary"><span data-i18n="choosePhoto"></span><input id="bird-upload" type="file" accept="image/*" hidden></label><div id="identify-result" class="identify-result hidden"></div></article><div class="filter-row"><button class="filter active" data-filter="all" data-i18n="allBirds"></button><button class="filter" data-filter="discovered" data-i18n="discovered"></button><button class="filter" data-filter="locked" data-i18n="locked"></button></div><div id="bird-grid" class="bird-grid"></div></section>
+
+      <section id="view-quiz" class="view hidden"><div class="page-head"><div><p class="eyebrow" data-i18n="learning"></p><h1 data-i18n="quizTitle"></h1><p class="muted" data-i18n="quizIntro"></p></div></div><div id="level-picker" class="level-grid"></div><article id="quiz-card" class="quiz-card hidden"><div class="quiz-top"><span id="quiz-progress"></span><span id="quiz-xp"></span></div><div class="progress"><span id="quiz-bar"></span></div><p class="eyebrow" id="quiz-category"></p><h2 id="quiz-question"></h2><div id="quiz-options" class="options"></div><div id="quiz-feedback" class="feedback hidden"></div><button id="quiz-next" class="button primary hidden" data-i18n="nextQuestion"></button></article><article id="quiz-result" class="result-card hidden"></article></section>
+
+      <section id="view-minigame" class="view hidden"><div class="page-head"><div><p class="eyebrow" data-i18n="playTime"></p><h1 data-i18n="gameTitle"></h1><p class="muted" data-i18n="gameIntro"></p></div><img src="assets/logo-birdy-wave.png" alt="" class="page-logo"></div><article class="game-card"><div class="game-hud"><span>🌻 <b id="game-seeds">0</b> <span data-i18n="seeds"></span></span><span>⭐ <b id="game-game-xp">0</b> XP</span><span>🏆 <b id="game-best">0</b></span></div><canvas id="birdy-game" width="900" height="360" aria-label="Birdy platform game"></canvas><div class="game-controls"><button id="game-start" class="button primary" data-i18n="startGame"></button><button id="game-jump" class="button secondary" data-i18n="jump"></button></div><p id="game-message" class="game-message" data-i18n="gameReady"></p></article></section>
+
+      <section id="view-initiatives" class="view hidden"><div class="page-head"><div><p class="eyebrow" data-i18n="everydayCare"></p><h1 data-i18n="actionsTitle"></h1><p class="muted" data-i18n="actionsIntro"></p></div></div><div class="action-layout"><form id="initiative-form" class="soft-card"><h2 data-i18n="logTitle"></h2><label><span data-i18n="actionType"></span><select id="action-type"><option value="water" data-i18n="cleanWater"></option><option value="plants" data-i18n="nativePlants"></option><option value="cleanup" data-i18n="habitatCleanup"></option><option value="education" data-i18n="helpFriend"></option></select></label><label><span data-i18n="actionNote"></span><textarea id="action-note" maxlength="240" required></textarea></label><label><span data-i18n="photoOptional"></span><input id="action-photo" type="file" accept="image/*"></label><button class="button primary" type="submit" data-i18n="submitAction"></button></form><article class="soft-card"><h2 data-i18n="yourActions"></h2><div id="action-list"></div></article></div></section>
+
+      <section id="view-chat" class="view hidden"><div class="page-head"><div><p class="eyebrow" data-i18n="askBirdy"></p><h1 data-i18n="chatTitle"></h1><p class="muted" data-i18n="chatIntro"></p></div><img src="assets/logo-birdy-wave.png" alt="" class="page-logo"></div><article class="chat-card"><div id="chat-messages" class="chat-messages"></div><form id="chat-form" class="chat-form"><input id="chat-input" maxlength="500" required data-i18n-placeholder="chatPlaceholder"><button class="button primary" type="submit" data-i18n="send"></button></form></article></section>
+
+      <section id="view-profile" class="view hidden"><div class="page-head"><div><p class="eyebrow" data-i18n="yourProfile"></p><h1 data-i18n="profileTitle"></h1></div></div><div class="profile-grid"><article class="soft-card profile-summary"><div id="profile-avatar" class="big-avatar"></div><h2 id="profile-name"></h2><p id="profile-rank" class="muted"></p><div class="profile-number"><b id="profile-total-xp">0</b><span>XP</span></div></article><article class="soft-card"><h2 data-i18n="badges"></h2><div id="all-badges" class="badge-list"></div><button id="logout-btn" class="button secondary" data-i18n="switchUser"></button></article></div></section>
+    </main>
+    <nav class="bottom-nav"><button data-view="dashboard">🏠<span data-i18n="navHome"></span></button><button data-view="pokedex">🔎<span data-i18n="navDiscover"></span></button><button data-view="quiz">🧠<span data-i18n="navQuiz"></span></button><button data-view="initiatives">🌱<span data-i18n="navActions"></span></button><button data-view="chat">💬<span data-i18n="navChat"></span></button></nav>
+  </div>
+  <script src="js/i18n.js"></script><script src="data/birds.js"></script><script src="data/quizzes.js"></script><script src="js/app.js"></script>
+</body>
+</html>
